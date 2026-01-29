@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: va-deploy
+  labels:
+    name: va-deploy
+    app: demo-va
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: va-pod
+      app: demo-va
+  template:
+    metadata:
+      name: va-pod
+      labels:
+        name: va-pod
+        app: demo-va
+    spec:
+      containers:
+        - name: voting-app
+          image: kodekloud/examplevotingapp_vote:v1
+          ports:
+            - containerPort: 80

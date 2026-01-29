@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-app-deploy
+  labels:
+    name: worker-app-deploy
+    app: demo-va
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: wa-pod
+      app: demo-va
+  template:
+    metadata:
+      name: wa-pod
+      labels:
+        name: wa-pod
+        app: demo-va
+    spec:
+      containers:
+        - name: worker-app
+          image: kodekloud/examplevotingapp_worker:v1
